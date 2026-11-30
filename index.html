@@ -1,1 +1,696 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Time Trackerは、Windows上のアプリケーション利用時間を自動で記録・分析するデスクトップアプリケーションです。">
+  <meta name="theme-color" content="#111827">
+  <title>Time Tracker | Portfolio</title>
 
+  <style>
+    :root {
+      --background: #f8fafc;
+      --surface: #ffffff;
+      --text: #172033;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --border: #e2e8f0;
+      --dark: #111827;
+      --dark-muted: #cbd5e1;
+      --radius: 16px;
+      --max-width: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Noto Sans JP", Meiryo, sans-serif;
+      line-height: 1.8;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .navigation {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .navigation a {
+      color: var(--muted);
+    }
+
+    .hero {
+      padding: 100px 0 88px;
+      background:
+        radial-gradient(ellipse at top right, #dbeafe 0, transparent 55%),
+        linear-gradient(135deg, #ffffff, #f1f5f9);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 12px;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      color: var(--primary-dark);
+      background: #eff6ff;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 22px 0 12px;
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-lead {
+      max-width: 760px;
+      color: #475569;
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .tag {
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .section {
+      padding: 76px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+      line-height: 1.35;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .number {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      background: #dbeafe;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .screenshots {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .screenshot-card {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .screenshot-placeholder {
+      min-height: 210px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        linear-gradient(135deg, #e2e8f0, #f1f5f9);
+      color: #64748b;
+      text-align: center;
+    }
+
+    .screenshot-placeholder span {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .screenshot-caption {
+      padding: 16px 20px;
+    }
+
+    .screenshot-caption h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+    }
+
+    .screenshot-caption p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .architecture {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .architecture-flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      text-align: center;
+    }
+
+    .architecture-step {
+      padding: 18px 12px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: #1e40af;
+      font-weight: 700;
+    }
+
+    .architecture-step small {
+      display: block;
+      margin-top: 5px;
+      color: #475569;
+      font-weight: 400;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .tech-item {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .dark-section {
+      background: var(--dark);
+      color: #f8fafc;
+    }
+
+    .dark-section .section-heading p {
+      color: var(--dark-muted);
+    }
+
+    .dark-section .card {
+      background: #1f2937;
+      border-color: #374151;
+    }
+
+    .dark-section .card p {
+      color: var(--dark-muted);
+    }
+
+    .dark-section .number {
+      background: #1e3a8a;
+      color: #dbeafe;
+    }
+
+    .notice {
+      padding: 22px 24px;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+
+    .notice p {
+      margin: 0;
+    }
+
+    .site-footer {
+      padding: 32px 0;
+      background: #0b1120;
+      color: #cbd5e1;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    .site-footer p {
+      margin: 4px 0;
+    }
+
+    @media (max-width: 700px) {
+      .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+        gap: 8px;
+      }
+
+      .navigation {
+        gap: 12px;
+        font-size: 0.82rem;
+      }
+
+      .hero {
+        padding: 68px 0 60px;
+      }
+
+      .section {
+        padding: 54px 0;
+      }
+
+      .card-grid,
+      .screenshots {
+        grid-template-columns: 1fr;
+      }
+
+      .architecture-flow {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        width: min(100% - 28px, var(--max-width));
+      }
+
+      .architecture-flow {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Time Tracker</a>
+
+      <nav class="navigation" aria-label="メインナビゲーション">
+        <a href="#about">概要</a>
+        <a href="#features">機能</a>
+        <a href="#screenshots">画面</a>
+        <a href="#technology">技術構成</a>
+        <a href="#development">開発上の工夫</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">PERSONAL DEVELOPMENT PROJECT</span>
+
+        <h1>Time Tracker</h1>
+
+        <p class="hero-lead">
+          PC上のアプリケーション利用時間を自動で記録し、
+          日々の利用状況を可視化・分析するWindows向けデスクトップアプリケーションです。
+        </p>
+
+        <div class="hero-tags">
+          <span class="tag">Go</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">Windows</span>
+          <span class="tag">Desktop Application</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <h2>プロジェクト概要</h2>
+          <p>アプリケーションの利用状況を自動で記録し、振り返りに役立てることを目的としています。</p>
+        </div>
+
+        <div class="card">
+          <p>
+            Time Trackerは、アクティブなアプリケーションやPCのアイドル状態を検出し、
+            アプリケーションごとの利用時間を記録するシステムです。
+            記録した履歴はデータベースに保存され、日別・期間別のレポートや
+            ダッシュボードで確認できます。
+          </p>
+          <p style="margin-top: 14px;">
+            利用時間を単純に「良い・悪い」と評価するのではなく、
+            数値や期間比較を通じて、自分の利用状況を把握できることを重視しています。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <h2>主な機能</h2>
+          <p>計測から振り返りまでを一つのアプリケーションで行えます。</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <span class="number">01</span>
+            <h3>アプリケーション利用時間の自動計測</h3>
+            <p>
+              アクティブなアプリケーションを検出し、
+              アプリごとの利用時間を記録します。
+              アイドル状態も考慮して計測します。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="number">02</span>
+            <h3>利用上限と通知</h3>
+            <p>
+              1日の利用上限やアプリごとの上限を設定し、
+              利用状況に応じた警告を確認できます。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="number">03</span>
+            <h3>利用レポート・ダッシュボード</h3>
+            <p>
+              アプリごとの利用時間や日ごとの推移を集計し、
+              期間を指定して利用状況を確認できます。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="number">04</span>
+            <h3>期間比較・利用上限分析</h3>
+            <p>
+              期間ごとの変化や利用上限の達成状況を、
+              数値と比較情報に基づいて確認できます。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="number">05</span>
+            <h3>データの保守・バックアップ</h3>
+            <p>
+              SQLiteに保存した利用履歴を管理し、
+              バックアップや復元などの保守機能を備えています。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="number">06</span>
+            <h3>デモデータによる検証</h3>
+            <p>
+              開発・画面確認用のデモデータを生成でき、
+              実際の利用履歴を使わずに表示内容を検証できます。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-heading">
+          <h2>アプリケーション画面</h2>
+          <p>実際の画面キャプチャを掲載する予定です。</p>
+        </div>
+
+        <div class="screenshots">
+          <article class="screenshot-card">
+            <div class="screenshot-placeholder">
+              <span>設定画面のスクリーンショットを追加</span>
+            </div>
+            <div class="screenshot-caption">
+              <h3>設定・利用上限</h3>
+              <p>計測やアプリごとの利用上限を設定する画面。</p>
+            </div>
+          </article>
+
+          <article class="screenshot-card">
+            <div class="screenshot-placeholder">
+              <span>利用レポートのスクリーンショットを追加</span>
+            </div>
+            <div class="screenshot-caption">
+              <h3>利用レポート</h3>
+              <p>アプリごとの利用時間や日別の記録を確認する画面。</p>
+            </div>
+          </article>
+
+          <article class="screenshot-card">
+            <div class="screenshot-placeholder">
+              <span>ダッシュボードのスクリーンショットを追加</span>
+            </div>
+            <div class="screenshot-caption">
+              <h3>ダッシュボード</h3>
+              <p>期間ごとの利用状況や変化を確認する画面。</p>
+            </div>
+          </article>
+
+          <article class="screenshot-card">
+            <div class="screenshot-placeholder">
+              <span>利用上限分析のスクリーンショットを追加</span>
+            </div>
+            <div class="screenshot-caption">
+              <h3>利用上限分析</h3>
+              <p>判定可能な日を対象に、利用上限の達成状況を分析する画面。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="technology">
+      <div class="container">
+        <div class="section-heading">
+          <h2>技術構成</h2>
+          <p>デスクトップアプリケーションとして、計測・保存・分析の機能を分けて構成しています。</p>
+        </div>
+
+        <div class="architecture">
+          <div class="architecture-flow">
+            <div class="architecture-step">
+              アプリ検出
+              <small>Windows環境</small>
+            </div>
+            <div class="architecture-step">
+              利用時間計測
+              <small>セッション管理</small>
+            </div>
+            <div class="architecture-step">
+              データ保存
+              <small>SQLite</small>
+            </div>
+            <div class="architecture-step">
+              集計・分析
+              <small>レポート表示</small>
+            </div>
+          </div>
+
+          <div class="tech-list">
+            <span class="tech-item">Go</span>
+            <span class="tech-item">SQLite</span>
+            <span class="tech-item">Windows API</span>
+            <span class="tech-item">Python（開発・検証用）</span>
+            <span class="tech-item">HTML / CSS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="development">
+      <div class="container">
+        <div class="section-heading">
+          <h2>開発上の工夫</h2>
+          <p>機能の実装だけでなく、履歴の正確性や分析結果の信頼性も重視しています。</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <span class="number">01</span>
+            <h3>計測・集計・分析の責務分離</h3>
+            <p>
+              利用時間を記録する処理と、集計・分析する処理を分離し、
+              それぞれをテストしやすい構成にしています。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="number">02</span>
+            <h3>過去の設定状態を考慮した判定</h3>
+            <p>
+              利用上限の分析では、現在の設定を過去の日付にそのまま適用せず、
+              当時の設定履歴に基づいて判定する設計にしています。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="number">03</span>
+            <h3>判定可能なデータに基づく分析</h3>
+            <p>
+              設定履歴などが不足している日は達成率の判定対象から除外し、
+              データがない状態で無理に結論を出さないようにしています。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="number">04</span>
+            <h3>データ保全への配慮</h3>
+            <p>
+              データベースの保守やバックアップ・復元など、
+              継続して利用するための管理機能も実装しています。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quality">
+      <div class="container">
+        <div class="section-heading">
+          <h2>テスト・品質確認</h2>
+          <p>機能追加や修正の際に、既存機能への影響を確認しています。</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>自動テスト</h3>
+            <p>
+              利用時間の集計、期間比較、利用上限分析、
+              設定履歴、データ保守などのテストを用意しています。
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>開発時の確認</h3>
+            <p>
+              Goのテスト・静的解析・ビルド確認に加え、
+              デモデータを使った画面表示の確認を行っています。
+            </p>
+          </article>
+        </div>
+
+        <div class="notice" style="margin-top: 24px;">
+          <p>
+            <strong>品質に関する方針：</strong>
+            分析に必要なデータが不足している場合は、
+            無理に達成率や評価を表示せず、判定できないことを明示します。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="environment">
+      <div class="container">
+        <div class="section-heading">
+          <h2>動作環境・公開方針</h2>
+        </div>
+
+        <div class="card">
+          <p><strong>主な動作対象：</strong> Windows</p>
+          <p><strong>データ保存：</strong> SQLiteを使用したローカルデータ保存</p>
+          <p><strong>開発言語：</strong> Go</p>
+          <p style="margin-top: 14px;">
+            本サイトはプロジェクトの概要・機能・設計・開発内容を紹介するポートフォリオです。
+            アプリケーションのソースコードおよび実行ファイルは公開・配布していません。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Time Tracker</strong></p>
+      <p>Personal Development Project / Version 4.7.3.8</p>
+      <p>© 2026 Time Tracker Portfolio</p>
+    </div>
+  </footer>
+</body>
+</html>
