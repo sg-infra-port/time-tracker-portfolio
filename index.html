@@ -21,6 +21,8 @@
         <a href="#screenshots">画面</a>
         <a href="#technology">技術構成</a>
         <a href="#development">開発上の工夫</a>
+        <a href="#quality">品質確認</a>
+        <a href="#environment">動作環境</a>
       </nav>
     </div>
   </header>
@@ -138,50 +140,163 @@
       <div class="container">
         <div class="section-heading">
           <h2>アプリケーション画面</h2>
-          <p>実際の画面キャプチャを掲載する予定です。</p>
+          <p>
+            実際のアプリケーション画面を、機能ごとに紹介します。
+            各グループを開くと画面のプレビューが表示されます。画像をクリックすると拡大表示できます。
+          </p>
         </div>
 
-        <div class="screenshots">
-          <article class="screenshot-card">
-            <div class="screenshot-placeholder">
-              <span>設定画面のスクリーンショットを追加</span>
-            </div>
-            <div class="screenshot-caption">
-              <h3>設定・利用上限</h3>
-              <p>計測やアプリごとの利用上限を設定する画面。</p>
-            </div>
-          </article>
+        <!-- 設定画面 -->
+        <details class="screenshot-group">
+          <summary class="screenshot-group-heading">
+            <h3>設定・利用上限</h3>
+            <p>
+              計測に関する設定、アプリごとの利用上限、
+              データ管理などの設定画面です。
+            </p>
+          </summary>
+          <div class="screenshot-grid">
+            <figure class="screenshot-item">
+              <a href="assets/images/settings-01.png" class="lightbox-trigger">
+                <img src="assets/images/settings-01.png"
+                    alt="Time Trackerの基本設定画面" loading="lazy">
+              </a>
+              <figcaption>設定 1：基本設定</figcaption>
+            </figure>
 
-          <article class="screenshot-card">
-            <div class="screenshot-placeholder">
-              <span>利用レポートのスクリーンショットを追加</span>
-            </div>
-            <div class="screenshot-caption">
-              <h3>利用レポート</h3>
-              <p>アプリごとの利用時間や日別の記録を確認する画面。</p>
-            </div>
-          </article>
+            <figure class="screenshot-item">
+              <a href="assets/images/settings-02.png" class="lightbox-trigger">
+                <img src="assets/images/settings-02.png"
+                    alt="アプリごとの利用上限設定画面" loading="lazy">
+              </a>
+              <figcaption>設定 2：アプリ別利用上限</figcaption>
+            </figure>
 
-          <article class="screenshot-card">
-            <div class="screenshot-placeholder">
-              <span>ダッシュボードのスクリーンショットを追加</span>
-            </div>
-            <div class="screenshot-caption">
-              <h3>ダッシュボード</h3>
-              <p>期間ごとの利用状況や変化を確認する画面。</p>
-            </div>
-          </article>
+            <figure class="screenshot-item">
+              <a href="assets/images/settings-03.png" class="lightbox-trigger">
+                <img src="assets/images/settings-03.png"
+                    alt="データ管理とバックアップ関連の設定画面" loading="lazy">
+              </a>
+              <figcaption>設定 3：データ管理</figcaption>
+            </figure>
+          </div>
+        </details>
 
-          <article class="screenshot-card">
-            <div class="screenshot-placeholder">
-              <span>利用上限分析のスクリーンショットを追加</span>
-            </div>
-            <div class="screenshot-caption">
-              <h3>利用上限分析</h3>
-              <p>判定可能な日を対象に、利用上限の達成状況を分析する画面。</p>
-            </div>
-          </article>
-        </div>
+        <!-- 利用レポート -->
+        <details class="screenshot-group">
+          <summary class="screenshot-group-heading">
+            <h3>利用レポート</h3>
+            <p>
+              期間を指定し、アプリケーションごとの利用時間や
+              日ごとの記録を確認できます。
+            </p>
+          </summary>
+          <div class="screenshot-grid">
+            <figure class="screenshot-item">
+              <a href="assets/images/report-01.png" class="lightbox-trigger">
+                <img src="assets/images/report-01.png"
+                    alt="利用レポートの期間指定と集計画面" loading="lazy">
+              </a>
+              <figcaption>レポート 1：期間指定と集計</figcaption>
+            </figure>
+
+            <figure class="screenshot-item">
+              <a href="assets/images/report-02.png" class="lightbox-trigger">
+                <img src="assets/images/report-02.png"
+                    alt="日ごとの利用履歴を表示する画面" loading="lazy">
+              </a>
+              <figcaption>レポート 2：日別の利用履歴</figcaption>
+            </figure>
+
+            <figure class="screenshot-item">
+              <a href="assets/images/report-03.png" class="lightbox-trigger">
+                <img src="assets/images/report-03.png"
+                    alt="アプリケーション別の利用時間を表示する画面" loading="lazy">
+              </a>
+              <figcaption>レポート 3：アプリ別の利用時間</figcaption>
+            </figure>
+          </div>
+        </details>
+
+        <!-- ダッシュボード -->
+        <details class="screenshot-group">
+          <summary class="screenshot-group-heading">
+            <h3>ダッシュボード</h3>
+            <p>
+              利用状況の概要や推移、アプリケーションごとの内訳を
+              まとめて確認できます。
+            </p>
+          </summary>
+          <div class="screenshot-grid">
+            <figure class="screenshot-item">
+              <a href="assets/images/dashboard-01.png" class="lightbox-trigger">
+                <img src="assets/images/dashboard-01.png"
+                    alt="利用状況の推移を表示するダッシュボード画面" loading="lazy">
+              </a>
+              <figcaption>ダッシュボード 1：利用状況の推移</figcaption>
+            </figure>
+
+            <figure class="screenshot-item">
+              <a href="assets/images/dashboard-02.png" class="lightbox-trigger">
+                <img src="assets/images/dashboard-02.png"
+                    alt="利用状況の集計情報を表示するダッシュボード画面" loading="lazy">
+              </a>
+              <figcaption>ダッシュボード 2：利用状況の集計</figcaption>
+            </figure>
+
+            <figure class="screenshot-item">
+              <a href="assets/images/dashboard-03.png" class="lightbox-trigger">
+                <img src="assets/images/dashboard-03.png"
+                    alt="アプリケーション別の利用状況を表示する画面" loading="lazy">
+              </a>
+              <figcaption>ダッシュボード 3：アプリ別の内訳</figcaption>
+            </figure>
+          </div>
+        </details>
+
+        <!-- 利用上限分析 -->
+        <details class="screenshot-group">
+          <summary class="screenshot-group-heading">
+            <h3>利用上限分析</h3>
+            <p>
+              当時の設定履歴と判定可能な日をもとに、
+              利用上限の達成状況や期間ごとの変化を確認できます。
+            </p>
+          </summary>
+          <div class="screenshot-grid">
+            <figure class="screenshot-item">
+              <a href="assets/images/limit-analysis-01.png" class="lightbox-trigger">
+                <img src="assets/images/limit-analysis-01.png"
+                    alt="利用上限分析の概要画面" loading="lazy">
+              </a>
+              <figcaption>分析 1：分析概要</figcaption>
+            </figure>
+
+            <figure class="screenshot-item">
+              <a href="assets/images/limit-analysis-02.png" class="lightbox-trigger">
+                <img src="assets/images/limit-analysis-02.png"
+                    alt="アプリごとの利用上限分析結果" loading="lazy">
+              </a>
+              <figcaption>分析 2：アプリ別の分析結果</figcaption>
+            </figure>
+
+            <figure class="screenshot-item">
+              <a href="assets/images/limit-analysis-03.png" class="lightbox-trigger">
+                <img src="assets/images/limit-analysis-03.png"
+                    alt="利用上限分析の根拠やコメントを表示する画面" loading="lazy">
+              </a>
+              <figcaption>分析 3：分析結果の根拠</figcaption>
+            </figure>
+
+            <figure class="screenshot-item">
+              <a href="assets/images/limit-analysis-04.png" class="lightbox-trigger">
+                <img src="assets/images/limit-analysis-04.png"
+                    alt="利用上限分析の期間比較画面" loading="lazy">
+              </a>
+              <figcaption>分析 4：期間比較</figcaption>
+            </figure>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -323,6 +438,44 @@
       </div>
     </section>
   </main>
+
+
+  <dialog class="lightbox" id="image-lightbox" aria-label="スクリーンショット拡大表示">
+    <button class="lightbox-close" type="button" aria-label="画像を閉じる">×</button>
+    <img class="lightbox-image" src="" alt="">
+    <p class="lightbox-caption"></p>
+  </dialog>
+
+  <script>
+    (() => {
+      const dialog = document.getElementById("image-lightbox");
+      const dialogImage = dialog.querySelector(".lightbox-image");
+      const caption = dialog.querySelector(".lightbox-caption");
+      const closeButton = dialog.querySelector(".lightbox-close");
+
+      document.querySelectorAll(".lightbox-trigger").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          const image = link.querySelector("img");
+          const figure = link.closest("figure");
+          dialogImage.src = link.href;
+          dialogImage.alt = image.alt;
+          caption.textContent = figure.querySelector("figcaption")?.textContent ?? image.alt;
+          dialog.showModal();
+        });
+      });
+
+      closeButton.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener("close", () => {
+        dialogImage.src = "";
+        dialogImage.alt = "";
+        caption.textContent = "";
+      });
+    })();
+  </script>
 
   <footer class="site-footer">
     <div class="container">

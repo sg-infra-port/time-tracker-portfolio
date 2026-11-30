@@ -220,10 +220,149 @@
       font-size: 1rem;
     }
 
-    .screenshot-caption p {
+    /* Collapsible screenshot groups */
+    .screenshot-group {
+      margin-top: 24px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .screenshot-group-heading {
+      position: relative;
+      display: block;
+      padding: 20px 56px 20px 22px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .screenshot-group-heading::-webkit-details-marker {
+      display: none;
+    }
+
+    .screenshot-group-heading::after {
+      content: "+";
+      position: absolute;
+      top: 50%;
+      right: 22px;
+      transform: translateY(-50%);
+      color: var(--primary);
+      font-size: 1.7rem;
+      line-height: 1;
+    }
+
+    .screenshot-group[open] > .screenshot-group-heading::after {
+      content: "−";
+    }
+
+    .screenshot-group-heading h3 {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+    }
+
+    .screenshot-group-heading p {
       margin: 0;
       color: var(--muted);
+    }
+
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      padding: 0 20px 20px;
+    }
+
+    .screenshot-item {
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .screenshot-item a {
+      display: grid;
+      min-height: 190px;
+      place-items: center;
+      padding: 10px;
+      background: #e2e8f0;
+      cursor: zoom-in;
+    }
+
+    .screenshot-item img {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: contain;
+      transition: opacity 0.2s ease;
+    }
+
+    .screenshot-item a:hover img {
+      opacity: 0.82;
+    }
+
+    .screenshot-item figcaption {
+      padding: 10px 14px;
+      color: var(--text);
       font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* In-page image lightbox */
+    .lightbox {
+      position: fixed;
+      width: min(94vw, 1400px);
+      max-width: none;
+      max-height: 94vh;
+      padding: 48px 20px 18px;
+      overflow: auto;
+      border: 0;
+      border-radius: 14px;
+      background: #111827;
+      color: #f8fafc;
+    }
+
+    .lightbox::backdrop {
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(3px);
+    }
+
+    .lightbox-image {
+      display: block;
+      max-width: 100%;
+      max-height: calc(94vh - 100px);
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      margin: 12px 0 0;
+      color: #e2e8f0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: #334155;
+      color: #fff;
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background: #475569;
     }
 
     .architecture {
@@ -340,9 +479,9 @@
       }
 
       .card-grid,
-      .screenshots {
+      .screenshot-grid {
         grid-template-columns: 1fr;
-      }
+       }
 
       .architecture-flow {
         grid-template-columns: 1fr 1fr;
