@@ -22,6 +22,7 @@
         <a href="#technology">技術構成</a>
         <a href="#development">開発上の工夫</a>
         <a href="#quality">品質確認</a>
+        <a href="#history">開発履歴</a>
         <a href="#environment">動作環境</a>
       </nav>
     </div>
@@ -365,22 +366,46 @@
         <div class="architecture">
           <div class="architecture-flow">
             <div class="architecture-step">
-              アプリ検出
-              <small>Windows環境</small>
+              アプリケーション検出
+              <small>internal/platform</small>
+              <p>アクティブアプリ・アイドル状態を検出</p>
             </div>
+
             <div class="architecture-step">
-              利用時間計測
-              <small>セッション管理</small>
+              利用時間の計測
+              <small>internal/tracker</small>
+              <p>セッション管理・計測状態の保存</p>
             </div>
+
             <div class="architecture-step">
               データ保存
               <small>SQLite</small>
+              <p>計測セッション履歴を保存</p>
             </div>
+
             <div class="architecture-step">
-              集計・分析
-              <small>レポート表示</small>
+              期間集計
+              <small>internal/report</small>
+              <p>日付境界を考慮した利用時間の集計</p>
+            </div>
+
+            <div class="architecture-step">
+              分析・比較
+              <small>internal/analytics</small>
+              <p>基本分析・期間比較・セッション分析・利用上限分析</p>
+            </div>
+
+            <div class="architecture-step">
+              画面表示
+              <small>report_ui.go</small>
+              <p>利用レポート・ダッシュボード・分析結果</p>
             </div>
           </div>
+
+          <p class="architecture-note">
+            計測・履歴取得・期間集計・分析・表示の責務を分け、
+            既存の集計処理を再利用できる構成にしています。
+          </p>
 
           <div class="tech-list">
             <span class="tech-item">Go</span>
@@ -449,18 +474,56 @@
 
         <div class="card-grid">
           <article class="card">
-            <h3>自動テスト</h3>
+            <span class="number">01</span>
+            <h3>計測・履歴管理のテスト</h3>
             <p>
-              利用時間の集計、期間比較、利用上限分析、
-              設定履歴、データ保守などのテストを用意しています。
+              利用時間の集計、日付境界をまたぐ履歴、
+              計測状態の復旧、設定履歴の保存・読み込みなどを確認します。
             </p>
           </article>
 
           <article class="card">
-            <h3>開発時の確認</h3>
+            <span class="number">02</span>
+            <h3>分析ロジックのテスト</h3>
             <p>
-              Goのテスト・静的解析・ビルド確認に加え、
-              デモデータを使った画面表示の確認を行っています。
+              期間比較、セッション分析、利用上限分析について、
+              判定可能日数や達成率、比較結果が正しく計算されることを確認します。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="number">03</span>
+            <h3>データ不足時のテスト</h3>
+            <p>
+              設定履歴や比較対象期間のデータが不足している場合に、
+              推測による達成率や比較結果を生成しないことを確認します。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="number">04</span>
+            <h3>データ保守のテスト</h3>
+            <p>
+              SQLiteデータベースのバックアップ・復元、
+              自動バックアップ、保守処理などを確認します。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="number">05</span>
+            <h3>静的解析・ビルド確認</h3>
+            <p>
+              Goのテストに加え、静的解析と全パッケージのビルドを実施し、
+              変更による問題がないか確認します。
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="number">06</span>
+            <h3>デモデータによる画面検証</h3>
+            <p>
+              専用のデモデータを使い、ダッシュボードや利用上限分析の
+              数値・説明・比較表示を確認します。
             </p>
           </article>
         </div>
@@ -468,9 +531,91 @@
         <div class="notice mt-24">
           <p>
             <strong>品質に関する方針：</strong>
-            分析に必要なデータが不足している場合は、
-            無理に達成率や評価を表示せず、判定できないことを明示します。
+            設定履歴や利用履歴が不足している場合は、
+            無理に達成率や比較結果を算出せず、
+            判定できない理由を明示します。
+            また、アプリの利用時間だけから生産性や作業の良し悪しを判断しません。
           </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="history">
+      <div class="container">
+        <div class="section-heading">
+          <h2>開発履歴</h2>
+          <p>
+            機能追加や設計改善を重ねながら、
+            計測・集計・分析の機能を段階的に拡張してきました。
+          </p>
+        </div>
+
+        <div class="history-list">
+          <article class="history-item">
+            <div class="history-version">v4.7.3.8</div>
+            <div class="history-content">
+              <h3>開発ドキュメントの整備</h3>
+              <p>
+                システム構成、開発手順、テスト手順、バージョン履歴を
+                ドキュメントとして整理しました。
+              </p>
+            </div>
+          </article>
+
+          <article class="history-item">
+            <div class="history-version">v4.7.3.7</div>
+            <div class="history-content">
+              <h3>利用上限分析・期間比較の改善</h3>
+              <p>
+                数値的な根拠を含む分析コメントと、
+                比較対象期間の達成状況を確認できる機能を改善しました。
+              </p>
+            </div>
+          </article>
+
+          <article class="history-item">
+            <div class="history-version">v4.7.3.4</div>
+            <div class="history-content">
+              <h3>利用上限分析の期間比較</h3>
+              <p>
+                今回期間と比較対象期間の分析結果を扱い、
+                比較できるデータが不足している場合の扱いを整理しました。
+              </p>
+            </div>
+          </article>
+
+          <article class="history-item">
+            <div class="history-version">v4.7.0</div>
+            <div class="history-content">
+              <h3>利用上限分析の基盤追加</h3>
+              <p>
+                分析処理を独立したパッケージに分離し、
+                設定履歴と判定可能日数に基づく分析の仕組みを追加しました。
+              </p>
+            </div>
+          </article>
+
+          <article class="history-item">
+            <div class="history-version">v4.6.0</div>
+            <div class="history-content">
+              <h3>ダッシュボード分析機能の追加</h3>
+              <p>
+                前期間との比較、1日あたりの平均利用時間、
+                アプリごとの利用状況の変化を確認できる機能を追加しました。
+              </p>
+            </div>
+          </article>
+
+          <article class="history-item">
+            <div class="history-version">v4.5.1</div>
+            <div class="history-content">
+              <h3>分析機能の整理とデモデータ生成</h3>
+              <p>
+                分析処理の整理・リファクタリングを行い、
+                デモデータ生成スクリプトと分析機能のテストを追加しました。
+              </p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
