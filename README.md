@@ -33,8 +33,9 @@ Time Trackerは、PC上で使用しているアプリケーションの利用時
 
 ## 3. アプリケーション画面
 
-ポートフォリオサイトでは、以下の4つのグループに分けて画面を掲載しています。
+ポートフォリオサイトでは、以下の5つのグループに分けて画面を掲載しています。
 
+- **トレイメニュー**：自動計測の開始・停止、利用状況の確認、各種機能へのアクセス
 - **設定・利用上限**：基本設定、アプリ別利用上限、データ管理
 - **利用レポート**：期間指定、日別の利用履歴、アプリ別利用時間
 - **ダッシュボード**：利用状況の推移、集計、アプリ別の内訳
@@ -119,22 +120,21 @@ time-tracker-portfolio/
 └── assets/
     ├── css/
     │   └── style.css
-    ├── images/
-    │   ├── settings-01.png
-    │   ├── settings-02.png
-    │   ├── settings-03.png
-    │   ├── report-01.png
-    │   ├── report-02.png
-    │   ├── report-03.png
-    │   ├── dashboard-01.png
-    │   ├── dashboard-02.png
-    │   ├── dashboard-03.png
-    │   ├── limit-analysis-01.png
-    │   ├── limit-analysis-02.png
-    │   ├── limit-analysis-03.png
-    │   └── limit-analysis-04.png
-    └── videos/
-```
+    └── images/
+        ├── traymenu-01.png
+        ├── settings-01.png
+        ├── settings-02.png
+        ├── settings-03.png
+        ├── report-01.png
+        ├── report-02.png
+        ├── report-03.png
+        ├── dashboard-01.png
+        ├── dashboard-02.png
+        ├── dashboard-03.png
+        ├── limit-analysis-01.png
+        ├── limit-analysis-02.png
+        ├── limit-analysis-03.png
+        └── limit-analysis-04.png
 
 ## 9. バージョン
 
